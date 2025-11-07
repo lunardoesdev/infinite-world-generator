@@ -27,6 +27,38 @@ const mapinfo = await (await fetch("./map.json")).json()
 
 //console.log(mapinfo.layers[0].chunks[0].data)
 
+const data = mapinfo.layers[0].chunks[0].data
+
+
+let probs = {}
+for (let x = 1; x < 15; x++) {
+  for (let y = 1; y < 15; y++) {
+    const i = data[y * 16 + x]
+    
+    if (probs[i] == undefined) {
+      probs[i] = {
+        samples: 0,
+      }
+    }
+  }
+}
+
+
+
+const camera = {
+  width: width(),
+  height: height(),
+  offset: {
+    x: 0,
+    y: 0,
+  }
+}
+
+const tileSize = 32
+const desiredTilesX = camera.width / tileSize + 8
+const desiredTilesY = camera.height / tileSize + 8
+const tilemapOffset = tileSize * 4
+
 onDraw(() => {
 for (let x = 0; x < 16; x++) {
   for (let y = 0; y < 16; y++) {
