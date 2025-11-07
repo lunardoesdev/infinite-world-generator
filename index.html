@@ -1,0 +1,43 @@
+<script type="module">
+import kaplay from "https://esm.run/kaplay@3001.0.19"
+kaplay()
+
+let spriteconfig = {}
+
+for (let i = 1; i < 12; i++) {
+  const w = 32
+  const h = 32
+  const offset = w * (i - 1)
+
+  spriteconfig["t" + i] = {
+    x: offset,
+    y: 0,
+    width: w,
+    height: h
+  }
+}
+
+loadSpriteAtlas("tiles.png", spriteconfig)
+
+//console.log(spriteconfig)
+
+const tilesinfo = await (await fetch("./tiles.json")).json()
+//console.log(tilesinfo)
+const mapinfo = await (await fetch("./map.json")).json()
+
+//console.log(mapinfo.layers[0].chunks[0].data)
+
+onDraw(() => {
+for (let x = 0; x < 16; x++) {
+  for (let y = 0; y < 16; y++) {
+    const idx = y * 16 + x;
+    //console.log(`${x}, ${y}`);
+    drawSprite({
+      sprite: "t" + (mapinfo.layers[0].chunks[0].data[idx]),
+      pos: vec2(x * 32, y * 32)
+    })
+  }
+}
+})
+
+</script>
